@@ -1,11 +1,19 @@
 :root {
   font-family: Arial, Helvetica, sans-serif;
-  color: #171717;
-  background: #faf9f6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   --ink: #171717;
+  --paper: #faf9f6;
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --ink: #f1f0eb;
+  --paper: #151515;
+  color-scheme: dark;
 }
 
 * {
@@ -20,7 +28,9 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  color: var(--ink);
   background: var(--paper);
+  transition: color 180ms ease, background-color 180ms ease;
 }
 
 button,

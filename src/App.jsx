@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const projects = [
@@ -44,50 +45,76 @@ const projects = [
 ]
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('portfolio-theme')
+    return savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  })
   const isAnimation = window.location.pathname.includes('/animation/')
   const isArt = window.location.pathname.includes('/art/')
   const category = isAnimation ? 'animation' : isArt ? 'art' : null
   const selectedProjects = projects.filter((project) => project.category === category)
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('portfolio-theme', theme)
+  }, [theme])
+
+  const themeToggle = (
+    <button
+      className="theme-toggle"
+      type="button"
+      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+    >
+      <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+    </button>
+  )
+
   if (category) {
     const title = category === 'animation' ? '3D Animation' : '3D Art'
 
     return (
-      <main className="collection">
-        <a className="back-button" href={import.meta.env.BASE_URL}>← <span>Home</span></a>
-        <h1>{title}</h1>
-        <div className="project-grid">
-          {selectedProjects.map((project) => (
-            <article className="project-card" key={project.title}>
-              <img src={project.image} alt={project.alt} />
-              <div className="project-meta">
-                <h2>{project.title}</h2>
-                <p>{project.year}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </main>
+      <>
+        {themeToggle}
+        <main className="collection">
+          <h1>{title}</h1>
+          <div className="project-grid">
+            {selectedProjects.map((project) => (
+              <article className="project-card" key={project.title}>
+                <img src={project.image} alt={project.alt} />
+                <div className="project-meta">
+                  <h2>{project.title}</h2>
+                  <p>{project.year}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </main>
+      </>
     )
   }
 
   return (
-    <main className="home">
-      <a
-        className="category-button animation-button"
-        href={`${import.meta.env.BASE_URL}animation/`}
-      >
-        <span>3D Animation</span>
-        <span className="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a
-        className="category-button art-button"
-        href={`${import.meta.env.BASE_URL}art/`}
-      >
-        <span>3D Art</span>
-        <span className="arrow" aria-hidden="true">↗</span>
-      </a>
-    </main>
+    <>
+      {themeToggle}
+      <main className="home">
+        <a
+          className="category-button animation-button"
+          href={`${import.meta.env.BASE_URL}animation/`}
+        >
+          <span>3D Animation</span>
+          <span className="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a
+          className="category-button art-button"
+          href={`${import.meta.env.BASE_URL}art/`}
+        >
+          <span>3D Art</span>
+          <span className="arrow" aria-hidden="true">↗</span>
+        </a>
+      </main>
+    </>
   )
 }
 
