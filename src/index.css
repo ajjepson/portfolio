@@ -39,6 +39,10 @@ body {
   background: var(--paper);
 }
 
+#root {
+  zoom: 0.9;
+}
+
 button,
 a {
   font: inherit;
