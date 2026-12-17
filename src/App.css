@@ -194,6 +194,31 @@
   gap: 40px 24px;
 }
 
+.pixel-art-feature-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 40px 24px;
+}
+
+.pixel-art-animation-stack {
+  display: grid;
+  gap: 28px;
+}
+
+.pixel-art-animation-stack .pixel-art-image {
+  max-height: min(36svh, 340px);
+}
+
+.pixel-art-feature-row > .pixel-art-card .pixel-art-image {
+  max-height: min(72svh, 680px);
+}
+
+.pixel-art-card--full-width {
+  grid-column: 1 / -1;
+}
+
 .three-d-art-grid {
   align-items: center;
   gap: 40px 24px;
@@ -369,5 +394,14 @@
   .project-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .pixel-art-feature-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .pixel-art-animation-stack .pixel-art-image {
+    max-height: min(50svh, 420px);
   }
 }

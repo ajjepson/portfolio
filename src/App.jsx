@@ -60,6 +60,7 @@ const pixelArtProjects = [
   },
   {
     title: 'Unshaded animation model',
+    layout: 'feature',
     description:
       'Early unshaded animation model, to fine tune movement before rendering with shading and details.',
     image: 'guard-wip-walk.gif',
@@ -67,18 +68,21 @@ const pixelArtProjects = [
   },
   {
     title: 'First-person weapon animations',
+    layout: 'stack',
     description: 'First-person weapon animations for the wolfenstein-like shooter.',
     image: 'all-weapons.gif',
     alt: 'Animated first-person weapon sprites for the Wolfenstein-inspired shooter.',
   },
   {
     title: 'Zelda-like player character',
+    layout: 'stack',
     description: 'Zelda-like player character animations: Walk, punch, and shoot.',
     image: 'melpert-animations.gif',
     alt: 'Animated Zelda-like player character walking, punching, and shooting.',
   },
   {
     title: 'Items and pickups',
+    layout: 'full-width',
     description: 'Item & pickup sprites.',
     image: 'items-enlarged.gif',
     alt: 'Animated item and pickup sprites.',
@@ -189,6 +193,34 @@ function App() {
     </button>
   )
 
+  const renderPixelArtCard = (project) => (
+    <article
+      className={`pixel-art-card${project.layout === 'full-width' ? ' pixel-art-card--full-width' : ''}`}
+      key={project.title}
+    >
+      <button
+        className="media-image-button"
+        type="button"
+        aria-label={`View full-screen image: ${project.alt}`}
+        onClick={() =>
+          setFullscreenImage({
+            src: `${import.meta.env.BASE_URL}pixel-art/${project.image}`,
+            alt: project.alt,
+          })
+        }
+      >
+        <img
+          className="pixel-art-image"
+          src={`${import.meta.env.BASE_URL}pixel-art/${project.image}`}
+          alt={project.alt}
+        />
+      </button>
+      <div className="pixel-art-caption">
+        <p>{project.description}</p>
+      </div>
+    </article>
+  )
+
   let page
   if (isContact) {
     page = (
@@ -209,30 +241,26 @@ function App() {
           className={`project-grid${isPixelArt ? ' pixel-art-grid' : ''}${isThreeDArt ? ' three-d-art-grid' : ''}`}
         >
           {isPixelArt
-            ? pixelArtProjects.map((project) => (
-                <article className="pixel-art-card" key={project.title}>
-                  <button
-                    className="media-image-button"
-                    type="button"
-                    aria-label={`View full-screen image: ${project.alt}`}
-                    onClick={() =>
-                      setFullscreenImage({
-                        src: `${import.meta.env.BASE_URL}pixel-art/${project.image}`,
-                        alt: project.alt,
-                      })
-                    }
-                  >
-                    <img
-                      className="pixel-art-image"
-                      src={`${import.meta.env.BASE_URL}pixel-art/${project.image}`}
-                      alt={project.alt}
-                    />
-                  </button>
-                  <div className="pixel-art-caption">
-                    <p>{project.description}</p>
+            ? (
+                <>
+                  {pixelArtProjects
+                    .filter((project) => !project.layout)
+                    .map(renderPixelArtCard)}
+                  <div className="pixel-art-feature-row">
+                    {pixelArtProjects
+                      .filter((project) => project.layout === 'feature')
+                      .map(renderPixelArtCard)}
+                    <div className="pixel-art-animation-stack">
+                      {pixelArtProjects
+                        .filter((project) => project.layout === 'stack')
+                        .map(renderPixelArtCard)}
+                    </div>
                   </div>
-                </article>
-              ))
+                  {pixelArtProjects
+                    .filter((project) => project.layout === 'full-width')
+                    .map(renderPixelArtCard)}
+                </>
+              )
             : isThreeDArt
               ? threeDArtProjects.map((project) => (
                   <article
