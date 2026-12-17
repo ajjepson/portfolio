@@ -101,6 +101,7 @@ const threeDArtProjects = [
   },
   {
     type: 'image',
+    fullWidth: true,
     title: 'Kelsey Terminus character spread',
     description: 'Character spread, showcases development process from start to finish.',
     image: 'kelsey-terminus-character-spread.png',
