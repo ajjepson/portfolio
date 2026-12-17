@@ -44,6 +44,47 @@ const projects = [
   },
 ]
 
+const pixelArtProjects = [
+  {
+    title: 'Wolfenstein-like enemy sprite sheet',
+    description:
+      "Wolfenstein-like enemy character full sprite sheet. All working within the limitations of Wolfenstein 3D's specs. Also uses a 16-color CGA color palette.",
+    image: 'wolf-enemy-sprite-sheet.png',
+    alt: 'Full sprite sheet of a Wolfenstein-inspired enemy character.',
+  },
+  {
+    title: 'Enemy animation cycle',
+    description: 'All animations cycled through.',
+    image: 'wolf-animation-cycle.png',
+    alt: 'Preview of the Wolfenstein-inspired enemy animation cycle.',
+  },
+  {
+    title: 'Unshaded animation model',
+    description:
+      'Early unshaded animation model, to fine tune movement before rendering with shading and details.',
+    image: 'unshaded-enemy-model.png',
+    alt: 'Early unshaded pixel-art enemy animation model.',
+  },
+  {
+    title: 'First-person weapon animations',
+    description: 'First-person weapon animations for the wolfenstein-like shooter.',
+    image: 'first-person-weapons.png',
+    alt: 'Horizontal sprite strip of first-person weapon animation frames.',
+  },
+  {
+    title: 'Zelda-like player character',
+    description: 'Zelda-like player character animations: Walk, punch, and shoot.',
+    image: 'zelda-player-animations.png',
+    alt: 'Player character animation frames for walking, punching, and shooting.',
+  },
+  {
+    title: 'Items and pickups',
+    description: 'Item & pickup sprites.',
+    image: 'items-and-pickups.png',
+    alt: 'A sprite sheet of item and pickup pixel art.',
+  },
+]
+
 const categories = [
   { title: '3D Animation', slug: 'animation', style: 'animation-button' },
   { title: '3D Art', slug: 'art', style: 'art-button' },
@@ -110,19 +151,33 @@ function App() {
       </main>
     )
   } else if (category) {
+    const isPixelArt = category.slug === 'pixel-art'
     page = (
-      <main className="collection">
+      <main className={`collection${isPixelArt ? ' pixel-art-collection' : ''}`}>
         <h1>{category.title}</h1>
-        <div className="project-grid">
-          {selectedProjects.map((project) => (
-            <article className="project-card" key={project.title}>
-              <img src={`${import.meta.env.BASE_URL}${project.image}`} alt={project.alt} />
-              <div className="project-meta">
-                <h2>{project.title}</h2>
-                <p>{project.year}</p>
-              </div>
-            </article>
-          ))}
+        <div className={`project-grid${isPixelArt ? ' pixel-art-grid' : ''}`}>
+          {isPixelArt
+            ? pixelArtProjects.map((project) => (
+                <article className="pixel-art-card" key={project.title}>
+                  <img
+                    src={`${import.meta.env.BASE_URL}pixel-art/${project.image}`}
+                    alt={project.alt}
+                  />
+                  <div className="pixel-art-caption">
+                    <h2>{project.title}</h2>
+                    <p>{project.description}</p>
+                  </div>
+                </article>
+              ))
+            : selectedProjects.map((project) => (
+                <article className="project-card" key={project.title}>
+                  <img src={`${import.meta.env.BASE_URL}${project.image}`} alt={project.alt} />
+                  <div className="project-meta">
+                    <h2>{project.title}</h2>
+                    <p>{project.year}</p>
+                  </div>
+                </article>
+              ))}
         </div>
       </main>
     )

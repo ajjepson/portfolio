@@ -187,6 +187,45 @@
   gap: 36px 18px;
 }
 
+.pixel-art-grid {
+  align-items: start;
+  gap: 40px 24px;
+}
+
+.pixel-art-card {
+  min-width: 0;
+}
+
+.pixel-art-card img {
+  display: block;
+  width: 100%;
+  max-height: min(72svh, 680px);
+  object-fit: contain;
+  background: #151515;
+  image-rendering: pixelated;
+}
+
+.pixel-art-caption {
+  padding-top: 14px;
+}
+
+.pixel-art-caption h2,
+.pixel-art-caption p {
+  margin: 0;
+}
+
+.pixel-art-caption h2 {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.pixel-art-caption p {
+  margin-top: 8px;
+  font-size: clamp(14px, 1.25vw, 18px);
+  line-height: 1.5;
+  opacity: 0.78;
+}
+
 .project-card img {
   width: 100%;
   aspect-ratio: 4 / 3;
