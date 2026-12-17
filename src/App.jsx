@@ -68,20 +68,20 @@ const pixelArtProjects = [
   {
     title: 'First-person weapon animations',
     description: 'First-person weapon animations for the wolfenstein-like shooter.',
-    image: 'first-person-weapons.png',
-    alt: 'Horizontal sprite strip of first-person weapon animation frames.',
+    image: 'all-weapons.gif',
+    alt: 'Animated first-person weapon sprites for the Wolfenstein-inspired shooter.',
   },
   {
     title: 'Zelda-like player character',
     description: 'Zelda-like player character animations: Walk, punch, and shoot.',
-    image: 'zelda-player-animations.png',
-    alt: 'Player character animation frames for walking, punching, and shooting.',
+    image: 'melpert-animations.gif',
+    alt: 'Animated Zelda-like player character walking, punching, and shooting.',
   },
   {
     title: 'Items and pickups',
     description: 'Item & pickup sprites.',
-    image: 'items-and-pickups.png',
-    alt: 'A sprite sheet of item and pickup pixel art.',
+    image: 'items-enlarged.gif',
+    alt: 'Animated item and pickup sprites.',
   },
 ]
 
