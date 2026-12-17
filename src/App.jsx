@@ -236,7 +236,7 @@ function App() {
             : isThreeDArt
               ? threeDArtProjects.map((project) => (
                   <article
-                    className={`three-d-art-card${project.type === 'model' ? ' sketchfab-card' : ''}`}
+                    className={`three-d-art-card${project.type === 'model' || project.fullWidth ? ' sketchfab-card' : ''}`}
                     key={project.title}
                   >
                     {project.type === 'model' ? (
