@@ -124,8 +124,8 @@ function App() {
     <>
       <header className="site-header">
         <a href={`${import.meta.env.BASE_URL}contact/`}>Andrew Jepson</a>
+        {themeToggle}
       </header>
-      {themeToggle}
       {page}
     </>
   )
