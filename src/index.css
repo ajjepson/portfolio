@@ -1,14 +1,11 @@
 :root {
-  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   color: #171717;
-  background: #f2f0ea;
+  background: #faf9f6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   --ink: #171717;
-  --paper: #f2f0ea;
-  --lime: #d8ff45;
-  --line: rgba(23, 23, 23, 0.16);
 }
 
 * {
