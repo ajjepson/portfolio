@@ -52,11 +52,19 @@ const categories = [
   { title: 'Game Design', slug: 'game-design', style: 'game-button' },
 ]
 
-function App() {
-  const [theme, setTheme] = useState(() => {
+function getInitialTheme() {
+  try {
     const savedTheme = localStorage.getItem('portfolio-theme-choice')
-    return savedTheme ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-  })
+    if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme
+  } catch {
+    // Continue with the system preference when browser storage is unavailable.
+  }
+
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+function App() {
+  const [theme, setTheme] = useState(getInitialTheme)
   const { pathname } = window.location
   const isContact = pathname.includes('/contact/')
   const category = categories.find((item) => pathname.includes(`/${item.slug}/`))
@@ -65,13 +73,20 @@ function App() {
     : []
 
   useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme
+    const root = document.documentElement
+    root.dataset.theme = theme
+    root.style.colorScheme = theme
+    root.style.backgroundColor = theme === 'dark' ? '#151515' : '#faf9f6'
   }, [theme])
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark'
-    localStorage.setItem('portfolio-theme-choice', nextTheme)
     setTheme(nextTheme)
+    try {
+      localStorage.setItem('portfolio-theme-choice', nextTheme)
+    } catch (error) {
+      console.warn('Unable to save the theme preference in browser storage.', error)
+    }
   }
 
   const themeToggle = (

@@ -37,7 +37,6 @@ body {
   min-height: 100vh;
   color: var(--ink);
   background: var(--paper);
-  transition: color 180ms ease, background-color 180ms ease;
 }
 
 button,
