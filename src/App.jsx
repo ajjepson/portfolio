@@ -85,6 +85,36 @@ const pixelArtProjects = [
   },
 ]
 
+const threeDArtProjects = [
+  {
+    type: 'model',
+    title: 'Medieval Underground Dungeon - Modular Asset Kit',
+    embed:
+      'https://sketchfab.com/models/4cf57713a01a443b988f5a9ef5c1eda0/embed?camera=0&ui_theme=dark',
+  },
+  {
+    type: 'image',
+    title: 'Dungeon modularity',
+    description: 'Showcasing the modularity of the dungeon walls and floors in Maya.',
+    image: 'medieval-dungeon-modularity.gif',
+    alt: 'Animated showcase of modular medieval dungeon walls and floors.',
+  },
+  {
+    type: 'image',
+    title: 'Kelsey Terminus character spread',
+    description: 'Character spread, showcases development process from start to finish.',
+    image: 'kelsey-terminus-character-spread.png',
+    alt: 'Character development spread for Kelsey Terminus, showing concept and modeling stages.',
+  },
+  {
+    type: 'image',
+    title: 'The R.I.P. Saw',
+    description: 'The R.I.P. Saw, an apocalyptic weapon made from scrap.',
+    image: 'rip-saw.png',
+    alt: 'A detailed 3D render of a scrap-built apocalyptic saw weapon.',
+  },
+]
+
 const categories = [
   { title: '3D Animation', slug: 'animation', style: 'animation-button' },
   { title: '3D Art', slug: 'art', style: 'art-button' },
@@ -168,10 +198,15 @@ function App() {
     )
   } else if (category) {
     const isPixelArt = category.slug === 'pixel-art'
+    const isThreeDArt = category.slug === 'art'
     page = (
-      <main className={`collection${isPixelArt ? ' pixel-art-collection' : ''}`}>
+      <main
+        className={`collection${isPixelArt ? ' pixel-art-collection' : ''}${isThreeDArt ? ' three-d-art-collection' : ''}`}
+      >
         <h1>{category.title}</h1>
-        <div className={`project-grid${isPixelArt ? ' pixel-art-grid' : ''}`}>
+        <div
+          className={`project-grid${isPixelArt ? ' pixel-art-grid' : ''}${isThreeDArt ? ' three-d-art-grid' : ''}`}
+        >
           {isPixelArt
             ? pixelArtProjects.map((project) => (
                 <article className="pixel-art-card" key={project.title}>
@@ -197,6 +232,45 @@ function App() {
                   </div>
                 </article>
               ))
+            : isThreeDArt
+              ? threeDArtProjects.map((project) => (
+                  <article
+                    className={`three-d-art-card${project.type === 'model' ? ' sketchfab-card' : ''}`}
+                    key={project.title}
+                  >
+                    {project.type === 'model' ? (
+                      <iframe
+                        title={project.title}
+                        src={project.embed}
+                        allow="autoplay; fullscreen; xr-spatial-tracking"
+                        allowFullScreen
+                        referrerPolicy="no-referrer-when-downgrade"
+                      />
+                    ) : (
+                      <>
+                        <button
+                          className="media-image-button"
+                          type="button"
+                          aria-label={`View full-screen image: ${project.alt}`}
+                          onClick={() =>
+                            setFullscreenImage({
+                              src: `${import.meta.env.BASE_URL}3d-art/${project.image}`,
+                              alt: project.alt,
+                            })
+                          }
+                        >
+                          <img
+                            src={`${import.meta.env.BASE_URL}3d-art/${project.image}`}
+                            alt={project.alt}
+                          />
+                        </button>
+                        <div className="pixel-art-caption">
+                          <p>{project.description}</p>
+                        </div>
+                      </>
+                    )}
+                  </article>
+                ))
             : selectedProjects.map((project) => (
                 <article className="project-card" key={project.title}>
                   <button

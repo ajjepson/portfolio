@@ -194,6 +194,34 @@
   gap: 40px 24px;
 }
 
+.three-d-art-grid {
+  align-items: start;
+  gap: 40px 24px;
+}
+
+.three-d-art-card {
+  min-width: 0;
+}
+
+.three-d-art-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: color-mix(in srgb, var(--ink) 10%, var(--paper));
+}
+
+.sketchfab-card {
+  grid-column: 1 / -1;
+}
+
+.sketchfab-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #151515;
+}
+
 .pixel-art-card {
   min-width: 0;
 }
