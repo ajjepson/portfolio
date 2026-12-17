@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import './App.css'
 
 const projects = [
@@ -48,9 +48,9 @@ const pixelArtProjects = [
   {
     title: 'Wolfenstein-like enemy sprite sheet',
     description:
-      "Wolfenstein-like enemy character full sprite sheet. All working within the limitations of Wolfenstein 3D's specs. Also uses a 16-color CGA color palette.",
+      'Early unshaded animation model, to fine tune movement before rendering with shading and details.',
     image: 'wolf-enemy-sprite-sheet.png',
-    alt: 'Full sprite sheet of a Wolfenstein-inspired enemy character.',
+    alt: 'Early unshaded animation model of a Wolfenstein-inspired enemy character.',
   },
   {
     title: 'Enemy animation cycle',
@@ -61,9 +61,9 @@ const pixelArtProjects = [
   {
     title: 'Unshaded animation model',
     description:
-      'Early unshaded animation model, to fine tune movement before rendering with shading and details.',
+      "Wolfenstein-like enemy character full sprite sheet. All working within the limitations of Wolfenstein 3D's specs. Also uses a 16-color CGA color palette.",
     image: 'unshaded-enemy-model.png',
-    alt: 'Early unshaded pixel-art enemy animation model.',
+    alt: 'Fully shaded sprite sheet of a Wolfenstein-inspired enemy character.',
   },
   {
     title: 'First-person weapon animations',
@@ -106,6 +106,7 @@ function getInitialTheme() {
 
 function App() {
   const [theme, setTheme] = useState(getInitialTheme)
+  const [fullscreenImage, setFullscreenImage] = useState(null)
   const { pathname } = window.location
   const isContact = pathname.includes('/contact/')
   const category = categories.find((item) => pathname.includes(`/${item.slug}/`))
@@ -119,6 +120,21 @@ function App() {
     root.style.colorScheme = theme
     root.style.backgroundColor = theme === 'dark' ? '#151515' : '#faf9f6'
   }, [theme])
+
+  useEffect(() => {
+    if (!fullscreenImage) return undefined
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setFullscreenImage(null)
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [fullscreenImage])
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark'
@@ -159,19 +175,46 @@ function App() {
           {isPixelArt
             ? pixelArtProjects.map((project) => (
                 <article className="pixel-art-card" key={project.title}>
-                  <img
-                    src={`${import.meta.env.BASE_URL}pixel-art/${project.image}`}
-                    alt={project.alt}
-                  />
+                  <button
+                    className="media-image-button"
+                    type="button"
+                    aria-label={`View full-screen image: ${project.alt}`}
+                    onClick={() =>
+                      setFullscreenImage({
+                        src: `${import.meta.env.BASE_URL}pixel-art/${project.image}`,
+                        alt: project.alt,
+                      })
+                    }
+                  >
+                    <img
+                      className="pixel-art-image"
+                      src={`${import.meta.env.BASE_URL}pixel-art/${project.image}`}
+                      alt={project.alt}
+                    />
+                  </button>
                   <div className="pixel-art-caption">
-                    <h2>{project.title}</h2>
                     <p>{project.description}</p>
                   </div>
                 </article>
               ))
             : selectedProjects.map((project) => (
                 <article className="project-card" key={project.title}>
-                  <img src={`${import.meta.env.BASE_URL}${project.image}`} alt={project.alt} />
+                  <button
+                    className="media-image-button"
+                    type="button"
+                    aria-label={`View full-screen image: ${project.alt}`}
+                    onClick={() =>
+                      setFullscreenImage({
+                        src: `${import.meta.env.BASE_URL}${project.image}`,
+                        alt: project.alt,
+                      })
+                    }
+                  >
+                    <img
+                      src={`${import.meta.env.BASE_URL}${project.image}`}
+                      alt={project.alt}
+                    />
+                  </button>
                   <div className="project-meta">
                     <h2>{project.title}</h2>
                     <p>{project.year}</p>
@@ -205,6 +248,24 @@ function App() {
         {themeToggle}
       </header>
       {page}
+      {fullscreenImage && (
+        <div
+          className="media-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full-screen image"
+        >
+          <button
+            className="media-lightbox-close"
+            type="button"
+            aria-label="Close full-screen image"
+            autoFocus
+            onClick={() => setFullscreenImage(null)}
+          >
+            <img src={fullscreenImage.src} alt={fullscreenImage.alt} />
+          </button>
+        </div>
+      )}
     </>
   )
 }
