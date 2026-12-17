@@ -206,29 +206,35 @@
   display: grid;
   grid-template-rows: repeat(2, minmax(0, 1fr));
   align-self: stretch;
+  min-height: 0;
   gap: 28px;
 }
 
 .pixel-art-animation-stack .pixel-art-card {
-  display: flex;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   min-height: 0;
-  flex-direction: column;
 }
 
 .pixel-art-animation-stack .media-image-button {
-  flex: 1;
+  display: grid;
+  place-items: center;
   min-height: 0;
 }
 
-.pixel-art-animation-stack .pixel-art-caption {
-  flex: none;
-}
-
 .pixel-art-animation-stack .pixel-art-image {
-  width: 100%;
+  width: auto;
   height: 100%;
+  max-width: 100%;
   max-height: none;
   object-fit: contain;
+  margin-inline: auto;
+}
+
+.pixel-art-feature-row > .pixel-art-card {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
 }
 
 .pixel-art-feature-row > .pixel-art-card .pixel-art-image {
@@ -428,6 +434,19 @@
     gap: 28px;
   }
 
+  .pixel-art-animation-stack {
+    grid-template-rows: auto auto;
+  }
+
+  .pixel-art-animation-stack .pixel-art-card,
+  .pixel-art-feature-row > .pixel-art-card {
+    display: block;
+  }
+
+  .pixel-art-animation-stack .media-image-button {
+    display: block;
+  }
+
   .pixel-art-feature-row > .pixel-art-card .media-image-button {
     aspect-ratio: auto;
   }
@@ -438,6 +457,7 @@
   }
 
   .pixel-art-animation-stack .pixel-art-image {
+    width: 100%;
     height: auto;
     max-height: min(50svh, 420px);
   }
