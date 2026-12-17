@@ -101,18 +101,18 @@ const threeDArtProjects = [
   },
   {
     type: 'image',
+    title: 'The R.I.P. Saw',
+    description: 'The R.I.P. Saw, an apocalyptic weapon made from scrap.',
+    image: 'rip-saw.png',
+    alt: 'A detailed 3D render of a scrap-built apocalyptic saw weapon.',
+  },
+  {
+    type: 'image',
     fullWidth: true,
     title: 'Kelsey Terminus character spread',
     description: 'Character spread, showcases development process from start to finish.',
     image: 'kelsey-terminus-character-spread.png',
     alt: 'Character development spread for Kelsey Terminus, showing concept and modeling stages.',
-  },
-  {
-    type: 'image',
-    title: 'The R.I.P. Saw',
-    description: 'The R.I.P. Saw, an apocalyptic weapon made from scrap.',
-    image: 'rip-saw.png',
-    alt: 'A detailed 3D render of a scrap-built apocalyptic saw weapon.',
   },
 ]
 
