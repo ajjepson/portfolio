@@ -162,7 +162,7 @@
 }
 
 .contact-page {
-  min-height: calc(100svh - 88px);
+  min-height: calc(100svh - 176px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -333,7 +333,7 @@
   }
 
   .contact-page {
-    min-height: calc(100svh - 72px);
+    min-height: calc(100svh - 144px);
   }
 
   .project-grid {

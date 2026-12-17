@@ -48,22 +48,22 @@ const pixelArtProjects = [
   {
     title: 'Wolfenstein-like enemy sprite sheet',
     description:
-      'Early unshaded animation model, to fine tune movement before rendering with shading and details.',
+      "Wolfenstein-like enemy character full sprite sheet. All working within the limitations of Wolfenstein 3D's specs. Also uses a 16-color CGA color palette.",
     image: 'wolf-enemy-sprite-sheet.png',
-    alt: 'Early unshaded animation model of a Wolfenstein-inspired enemy character.',
+    alt: 'Full sprite sheet of a Wolfenstein-inspired enemy character.',
   },
   {
     title: 'Enemy animation cycle',
     description: 'All animations cycled through.',
-    image: 'wolf-animation-cycle.png',
-    alt: 'Preview of the Wolfenstein-inspired enemy animation cycle.',
+    image: 'guard1colored.gif',
+    alt: 'Fully colored animation of a Wolfenstein-inspired guard.',
   },
   {
     title: 'Unshaded animation model',
     description:
-      "Wolfenstein-like enemy character full sprite sheet. All working within the limitations of Wolfenstein 3D's specs. Also uses a 16-color CGA color palette.",
-    image: 'unshaded-enemy-model.png',
-    alt: 'Fully shaded sprite sheet of a Wolfenstein-inspired enemy character.',
+      'Early unshaded animation model, to fine tune movement before rendering with shading and details.',
+    image: 'guard-wip-walk.gif',
+    alt: 'Unshaded walking animation of a Wolfenstein-inspired guard.',
   },
   {
     title: 'First-person weapon animations',
