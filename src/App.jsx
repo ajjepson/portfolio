@@ -102,6 +102,7 @@ const threeDArtProjects = [
     description: 'Showcasing the modularity of the dungeon walls and floors in Maya.',
     image: 'medieval-dungeon-modularity.gif',
     alt: 'Animated showcase of modular medieval dungeon walls and floors.',
+    aspectRatio: 1536 / 1322,
   },
   {
     type: 'image',
@@ -109,6 +110,7 @@ const threeDArtProjects = [
     description: 'The R.I.P. Saw, an apocalyptic weapon made from scrap.',
     image: 'rip-saw.png',
     alt: 'A detailed 3D render of a scrap-built apocalyptic saw weapon.',
+    aspectRatio: 16 / 9,
   },
   {
     type: 'image',
@@ -221,6 +223,82 @@ function App() {
     </article>
   )
 
+  const renderThreeDArtCard = (project) => (
+    <article
+      className={`three-d-art-card${project.type === 'model' || project.fullWidth ? ' sketchfab-card' : ''}`}
+      key={project.title}
+    >
+      {project.type === 'model' ? (
+        <iframe
+          title={project.title}
+          src={project.embed}
+          allow="autoplay; fullscreen; xr-spatial-tracking"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      ) : (
+        <>
+          <button
+            className="media-image-button"
+            type="button"
+            aria-label={`View full-screen image: ${project.alt}`}
+            onClick={() =>
+              setFullscreenImage({
+                src: `${import.meta.env.BASE_URL}3d-art/${project.image}`,
+                alt: project.alt,
+              })
+            }
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}3d-art/${project.image}`}
+              alt={project.alt}
+            />
+          </button>
+          <div className="pixel-art-caption">
+            <p>{project.description}</p>
+          </div>
+        </>
+      )}
+    </article>
+  )
+
+  const renderThreeDArtProjects = () => {
+    const items = []
+    let index = 0
+
+    while (index < threeDArtProjects.length) {
+      const project = threeDArtProjects[index]
+      const nextProject = threeDArtProjects[index + 1]
+
+      if (
+        project.type === 'image' &&
+        !project.fullWidth &&
+        nextProject?.type === 'image' &&
+        !nextProject.fullWidth
+      ) {
+        items.push(
+          <div
+            className="three-d-art-balanced-row"
+            key={`${project.title}-${nextProject.title}`}
+            style={{
+              '--first-item-ratio': `${project.aspectRatio ?? 1}fr`,
+              '--second-item-ratio': `${nextProject.aspectRatio ?? 1}fr`,
+            }}
+          >
+            {renderThreeDArtCard(project)}
+            {renderThreeDArtCard(nextProject)}
+          </div>,
+        )
+        index += 2
+      } else {
+        items.push(renderThreeDArtCard(project))
+        index += 1
+      }
+    }
+
+    return items
+  }
+
   let page
   if (isContact) {
     page = (
@@ -262,44 +340,7 @@ function App() {
                 </>
               )
             : isThreeDArt
-              ? threeDArtProjects.map((project) => (
-                  <article
-                    className={`three-d-art-card${project.type === 'model' || project.fullWidth ? ' sketchfab-card' : ''}`}
-                    key={project.title}
-                  >
-                    {project.type === 'model' ? (
-                      <iframe
-                        title={project.title}
-                        src={project.embed}
-                        allow="autoplay; fullscreen; xr-spatial-tracking"
-                        allowFullScreen
-                        referrerPolicy="no-referrer-when-downgrade"
-                      />
-                    ) : (
-                      <>
-                        <button
-                          className="media-image-button"
-                          type="button"
-                          aria-label={`View full-screen image: ${project.alt}`}
-                          onClick={() =>
-                            setFullscreenImage({
-                              src: `${import.meta.env.BASE_URL}3d-art/${project.image}`,
-                              alt: project.alt,
-                            })
-                          }
-                        >
-                          <img
-                            src={`${import.meta.env.BASE_URL}3d-art/${project.image}`}
-                            alt={project.alt}
-                          />
-                        </button>
-                        <div className="pixel-art-caption">
-                          <p>{project.description}</p>
-                        </div>
-                      </>
-                    )}
-                  </article>
-                ))
+            ? renderThreeDArtProjects()
             : selectedProjects.map((project) => (
                 <article className="project-card" key={project.title}>
                   <button
