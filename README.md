@@ -1,6 +1,6 @@
 # My Portfolio
 
-A minimal 3D portfolio built with React and Vite. The home page links to separate 3D Animation and 3D Art pages. The name in the fixed header opens a contact page. Theme preference is saved in browser storage, and the supplied BetterVCR font is bundled with the site. Add projects in the `projects` array in `src/App.jsx` and add their image files to `public/`.
+A minimal portfolio built with React and Vite. The home page links to separate 3D Animation, 3D Art, Character Art, Pixel Art, and Game Design pages. The name in the header opens a contact page. Theme preference follows the system until manually changed, then saves that choice in browser storage. Add projects in the `projects` array in `src/App.jsx` and add their image files to `public/`.
 
 ## Run locally
 

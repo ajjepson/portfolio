@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import './App.css'
 
 const projects = [
@@ -44,22 +44,35 @@ const projects = [
   },
 ]
 
+const categories = [
+  { title: '3D Animation', slug: 'animation', style: 'animation-button' },
+  { title: '3D Art', slug: 'art', style: 'art-button' },
+  { title: 'Character Art', slug: 'character-art', style: 'character-button' },
+  { title: 'Pixel Art', slug: 'pixel-art', style: 'pixel-button' },
+  { title: 'Game Design', slug: 'game-design', style: 'game-button' },
+]
+
 function App() {
   const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem('portfolio-theme')
-    return savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    const savedTheme = localStorage.getItem('portfolio-theme-choice')
+    return savedTheme ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
   })
   const { pathname } = window.location
-  const isAnimation = pathname.includes('/animation/')
-  const isArt = pathname.includes('/art/')
   const isContact = pathname.includes('/contact/')
-  const category = isAnimation ? 'animation' : isArt ? 'art' : null
-  const selectedProjects = projects.filter((project) => project.category === category)
+  const category = categories.find((item) => pathname.includes(`/${item.slug}/`))
+  const selectedProjects = category
+    ? projects.filter((project) => project.category === category.slug)
+    : []
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('portfolio-theme', theme)
   }, [theme])
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark'
+    localStorage.setItem('portfolio-theme-choice', nextTheme)
+    setTheme(nextTheme)
+  }
 
   const themeToggle = (
     <button
@@ -67,7 +80,7 @@ function App() {
       type="button"
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      onClick={toggleTheme}
     >
       <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
     </button>
@@ -82,10 +95,9 @@ function App() {
       </main>
     )
   } else if (category) {
-    const title = category === 'animation' ? '3D Animation' : '3D Art'
     page = (
       <main className="collection">
-        <h1>{title}</h1>
+        <h1>{category.title}</h1>
         <div className="project-grid">
           {selectedProjects.map((project) => (
             <article className="project-card" key={project.title}>
@@ -102,20 +114,16 @@ function App() {
   } else {
     page = (
       <main className="home">
-        <a
-          className="category-button animation-button"
-          href={`${import.meta.env.BASE_URL}animation/`}
-        >
-          <span>3D Animation</span>
-          <span className="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a
-          className="category-button art-button"
-          href={`${import.meta.env.BASE_URL}art/`}
-        >
-          <span>3D Art</span>
-          <span className="arrow" aria-hidden="true">↗</span>
-        </a>
+        {categories.map((item) => (
+          <a
+            className={`category-button ${item.style}`}
+            href={`${import.meta.env.BASE_URL}${item.slug}/`}
+            key={item.slug}
+          >
+            <span>{item.title}</span>
+            <span className="arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
       </main>
     )
   }
