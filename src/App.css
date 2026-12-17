@@ -1,9 +1,30 @@
 .home {
   min-height: 100svh;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 100px 24px 24px;
+}
+
+.site-header {
+  position: fixed;
+  z-index: 20;
+  top: 24px;
+  left: 28px;
+  font-size: 18px;
+}
+
+.site-header a {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-header a:focus-visible {
+  outline: 3px solid #6c45ff;
+  outline-offset: 4px;
 }
 
 .theme-toggle {
@@ -39,16 +60,16 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  min-height: 300px;
-  padding: clamp(24px, 4vw, 64px);
+  width: min(42vw, 520px);
+  height: clamp(220px, 38vh, 390px);
+  padding: clamp(24px, 3vw, 48px);
   border: 0;
   border-radius: 4px;
   color: #171717;
   text-align: left;
   text-decoration: none;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(44px, 7vw, 100px);
-  letter-spacing: -0.065em;
+  font-size: clamp(24px, 3.2vw, 44px);
+  letter-spacing: -0.04em;
   transition: filter 180ms ease, transform 180ms ease;
 }
 
@@ -60,8 +81,7 @@
   transform: scale(0.995);
 }
 
-.category-button:focus-visible,
-.back-button:focus-visible {
+.category-button:focus-visible {
   outline: 3px solid #6c45ff;
   outline-offset: 4px;
 }
@@ -87,7 +107,6 @@
 }
 
 .arrow {
-  font-family: Arial, sans-serif;
   font-size: clamp(24px, 3vw, 42px);
   font-weight: 400;
   letter-spacing: 0;
@@ -100,16 +119,37 @@
 
 .collection {
   min-height: 100svh;
-  padding: clamp(20px, 5vw, 72px);
+  padding: 120px clamp(20px, 5vw, 72px) 72px;
 }
 
 .collection h1 {
-  margin: clamp(48px, 8vw, 100px) 0 42px;
-  font-family: Georgia, 'Times New Roman', serif;
+  margin: 0 0 42px;
   font-size: clamp(52px, 10vw, 128px);
   line-height: 0.9;
   letter-spacing: -0.07em;
   font-weight: 400;
+}
+
+.contact-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 24px;
+}
+
+.contact-page h1 {
+  margin: 0 0 20px;
+  font-size: clamp(48px, 9vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  font-weight: 400;
+}
+
+.contact-page p {
+  margin: 0;
+  font-size: clamp(18px, 3vw, 28px);
 }
 
 .project-grid {
@@ -139,7 +179,6 @@
 }
 
 .project-meta h2 {
-  font-family: Georgia, 'Times New Roman', serif;
   font-size: 20px;
   font-weight: 400;
 }
@@ -150,6 +189,12 @@
 }
 
 @media (max-width: 640px) {
+  .site-header {
+    top: 18px;
+    left: 20px;
+    font-size: 16px;
+  }
+
   .theme-toggle {
     top: 18px;
     right: 18px;
@@ -158,16 +203,20 @@
   }
 
   .home {
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding: 12px;
+    flex-direction: column;
+    gap: 14px;
+    padding: 90px 16px 16px;
   }
 
   .category-button {
-    min-height: 0;
-    padding: 26px;
-    font-size: clamp(48px, 13vw, 76px);
+    width: min(100%, 480px);
+    height: clamp(180px, 34vh, 280px);
+    padding: 24px;
+    font-size: clamp(24px, 7vw, 36px);
+  }
+
+  .collection {
+    padding: 100px 20px 48px;
   }
 
   .project-grid {

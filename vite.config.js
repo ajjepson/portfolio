@@ -12,6 +12,7 @@ export default defineConfig({
         main: resolve(fileURLToPath(new URL('.', import.meta.url)), 'index.html'),
         animation: resolve(fileURLToPath(new URL('.', import.meta.url)), 'animation/index.html'),
         art: resolve(fileURLToPath(new URL('.', import.meta.url)), 'art/index.html'),
+        contact: resolve(fileURLToPath(new URL('.', import.meta.url)), 'contact/index.html'),
       },
     },
   },

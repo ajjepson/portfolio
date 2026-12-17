@@ -1,5 +1,11 @@
+@font-face {
+  font-family: BetterVCR;
+  src: url('./assets/BetterVCR_25.09.ttf') format('truetype');
+  font-display: swap;
+}
+
 :root {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: BetterVCR, monospace;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -22,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--paper);
 }
 
 body {

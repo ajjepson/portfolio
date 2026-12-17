@@ -7,7 +7,7 @@ const projects = [
     type: '3D Art',
     category: 'art',
     year: '2025',
-    image: '/art-1.svg',
+    image: 'art-1.svg',
     alt: 'Abstract purple digital artwork',
   },
   {
@@ -15,7 +15,7 @@ const projects = [
     type: '3D Animation',
     category: 'animation',
     year: '2025',
-    image: '/art-2.svg',
+    image: 'art-2.svg',
     alt: 'Colorful abstract 3D shapes',
   },
   {
@@ -23,7 +23,7 @@ const projects = [
     type: '3D Art',
     category: 'art',
     year: '2024',
-    image: '/art-3.svg',
+    image: 'art-3.svg',
     alt: 'Geometric digital artwork',
   },
   {
@@ -31,7 +31,7 @@ const projects = [
     type: '3D Animation',
     category: 'animation',
     year: '2024',
-    image: '/art-4.svg',
+    image: 'art-4.svg',
     alt: 'Vivid neon abstract artwork',
   },
   {
@@ -39,7 +39,7 @@ const projects = [
     type: '3D Art',
     category: 'art',
     year: '2024',
-    image: '/art-5.svg',
+    image: 'art-5.svg',
     alt: 'Fluid blue and purple abstract material',
   },
 ]
@@ -49,8 +49,10 @@ function App() {
     const savedTheme = localStorage.getItem('portfolio-theme')
     return savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
   })
-  const isAnimation = window.location.pathname.includes('/animation/')
-  const isArt = window.location.pathname.includes('/art/')
+  const { pathname } = window.location
+  const isAnimation = pathname.includes('/animation/')
+  const isArt = pathname.includes('/art/')
+  const isContact = pathname.includes('/contact/')
   const category = isAnimation ? 'animation' : isArt ? 'art' : null
   const selectedProjects = projects.filter((project) => project.category === category)
 
@@ -71,33 +73,34 @@ function App() {
     </button>
   )
 
-  if (category) {
-    const title = category === 'animation' ? '3D Animation' : '3D Art'
-
-    return (
-      <>
-        {themeToggle}
-        <main className="collection">
-          <h1>{title}</h1>
-          <div className="project-grid">
-            {selectedProjects.map((project) => (
-              <article className="project-card" key={project.title}>
-                <img src={project.image} alt={project.alt} />
-                <div className="project-meta">
-                  <h2>{project.title}</h2>
-                  <p>{project.year}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </main>
-      </>
+  let page
+  if (isContact) {
+    page = (
+      <main className="contact-page">
+        <h1>Contact</h1>
+        <p>ajjepson01@gmail.com</p>
+      </main>
     )
-  }
-
-  return (
-    <>
-      {themeToggle}
+  } else if (category) {
+    const title = category === 'animation' ? '3D Animation' : '3D Art'
+    page = (
+      <main className="collection">
+        <h1>{title}</h1>
+        <div className="project-grid">
+          {selectedProjects.map((project) => (
+            <article className="project-card" key={project.title}>
+              <img src={`${import.meta.env.BASE_URL}${project.image}`} alt={project.alt} />
+              <div className="project-meta">
+                <h2>{project.title}</h2>
+                <p>{project.year}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </main>
+    )
+  } else {
+    page = (
       <main className="home">
         <a
           className="category-button animation-button"
@@ -114,6 +117,16 @@ function App() {
           <span className="arrow" aria-hidden="true">↗</span>
         </a>
       </main>
+    )
+  }
+
+  return (
+    <>
+      <header className="site-header">
+        <a href={`${import.meta.env.BASE_URL}contact/`}>Andrew Jepson</a>
+      </header>
+      {themeToggle}
+      {page}
     </>
   )
 }
