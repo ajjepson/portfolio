@@ -134,7 +134,7 @@ const threeDAnimationProjects = [
     title: 'AZRI Looping Animations',
     embed:
       'https://sketchfab.com/models/4d2b2894a2e7413cbd9bce00351cd902/embed?ui_theme=dark',
-    description: 'Seamlessly looping idle, walk, and run cycles.',
+    description: 'Seamlessly looping walk, idle, and run cycles.',
   },
   {
     type: 'model',
