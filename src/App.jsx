@@ -152,6 +152,34 @@ const threeDAnimationProjects = [
   },
 ]
 
+const characterArtProjects = {
+  spread: {
+    fullWidth: true,
+    title: 'Kelsey Terminus character spread',
+    description: 'Character spread, showcases development process from start to finish.',
+    image: '3d-art/kelsey-terminus-character-spread.png',
+    alt: 'Character development spread for Kelsey Terminus, showing concept and modeling stages.',
+  },
+  fullRender: {
+    title: 'Kelsey full-body character concept',
+    description: 'Full-body character concept art render.',
+    image: 'character-art/kelsey-full-body-render.png',
+    alt: 'Full-body color concept art of Kelsey in an action pose.',
+  },
+  silhouettes: {
+    title: 'Kelsey character silhouettes',
+    description: 'Silhouette design concepts.',
+    image: 'character-art/kelsey-silhouettes.png',
+    alt: 'Multiple black silhouette design concepts for Kelsey.',
+  },
+  frontAndSide: {
+    title: 'Kelsey front and side views',
+    description: 'Front and side profile views for transferring to 3D.',
+    image: 'character-art/kelsey-front-and-side.png',
+    alt: 'Front and side profile character drawings of Kelsey.',
+  },
+}
+
 const musicVideos = [
   { id: 'JdsUULjtP6g', title: 'Music video 1' },
   { id: 'J9bVeLG4UFw', title: 'Music video 2' },
@@ -343,6 +371,51 @@ function App() {
     return items
   }
 
+  const renderCharacterArtImage = (project) => {
+    const src = `${import.meta.env.BASE_URL}${project.image}`
+
+    return (
+      <article
+        className={`character-art-card${project.fullWidth ? ' character-art-card--full-width' : ''}`}
+        key={project.title}
+      >
+        <button
+          className="media-image-button"
+          type="button"
+          aria-label={`View full-screen image: ${project.alt}`}
+          onClick={() => setFullscreenImage({ src, alt: project.alt })}
+        >
+          <img src={src} alt={project.alt} />
+        </button>
+        <div className="pixel-art-caption">
+          <p>{project.description}</p>
+        </div>
+      </article>
+    )
+  }
+
+  const renderCharacterArtProjects = () => (
+    <>
+      {renderCharacterArtImage(characterArtProjects.spread)}
+      <article className="character-art-card sketchfab-card" key="kelsey-action-pose">
+        <iframe
+          title="Kelsey - Action Pose"
+          src="https://sketchfab.com/models/77a395e298fc4fdbbe1cab819e1c1a55/embed"
+          allow="autoplay; fullscreen; xr-spatial-tracking; web-share"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </article>
+      <div className="character-art-concept-row">
+        {renderCharacterArtImage(characterArtProjects.fullRender)}
+        <div className="character-art-concept-stack">
+          {renderCharacterArtImage(characterArtProjects.silhouettes)}
+          {renderCharacterArtImage(characterArtProjects.frontAndSide)}
+        </div>
+      </div>
+    </>
+  )
+
   const renderThreeDAnimationProjects = () =>
     threeDAnimationProjects.map((project) => (
       <article
@@ -389,16 +462,19 @@ function App() {
     const isThreeDArt = category.slug === 'art'
     const isMusic = category.slug === 'music'
     const isThreeDAnimation = category.slug === 'animation'
+    const isCharacterArt = category.slug === 'character-art'
     page = (
       <main
-        className={`collection${isPixelArt ? ' pixel-art-collection' : ''}${isThreeDArt ? ' three-d-art-collection' : ''}${isMusic ? ' music-collection' : ''}${isThreeDAnimation ? ' animation-collection' : ''}`}
+        className={`collection${isPixelArt ? ' pixel-art-collection' : ''}${isThreeDArt ? ' three-d-art-collection' : ''}${isMusic ? ' music-collection' : ''}${isThreeDAnimation ? ' animation-collection' : ''}${isCharacterArt ? ' character-art-collection' : ''}`}
       >
         <h1>{category.title}</h1>
         <div
-          className={`project-grid${isPixelArt ? ' pixel-art-grid' : ''}${isThreeDArt ? ' three-d-art-grid' : ''}${isMusic ? ' music-grid' : ''}${isThreeDAnimation ? ' animation-portfolio-grid' : ''}`}
+          className={`project-grid${isPixelArt ? ' pixel-art-grid' : ''}${isThreeDArt ? ' three-d-art-grid' : ''}${isMusic ? ' music-grid' : ''}${isThreeDAnimation ? ' animation-portfolio-grid' : ''}${isCharacterArt ? ' character-art-grid' : ''}`}
         >
           {isThreeDAnimation
             ? renderThreeDAnimationProjects()
+            : isCharacterArt
+              ? renderCharacterArtProjects()
             : isMusic
             ? musicVideos.map((video) => (
                 <article className="music-video-card" key={video.id}>

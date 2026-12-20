@@ -297,6 +297,34 @@
   background: #151515;
 }
 
+.character-art-card {
+  min-width: 0;
+}
+
+.character-art-card--full-width {
+  grid-column: 1 / -1;
+}
+
+.character-art-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: color-mix(in srgb, var(--ink) 10%, var(--paper));
+}
+
+.character-art-concept-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 40px 24px;
+}
+
+.character-art-concept-stack {
+  display: grid;
+  gap: 28px;
+}
+
 .pixel-art-card {
   min-width: 0;
 }
@@ -447,6 +475,10 @@
   }
 
   .three-d-art-balanced-row {
+    grid-template-columns: 1fr;
+  }
+
+  .character-art-concept-row {
     grid-template-columns: 1fr;
   }
 }
