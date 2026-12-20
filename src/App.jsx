@@ -120,6 +120,13 @@ const threeDArtProjects = [
     image: 'kelsey-terminus-character-spread.png',
     alt: 'Character development spread for Kelsey Terminus, showing concept and modeling stages.',
   },
+  {
+    type: 'model',
+    fullWidth: true,
+    title: 'Kelsey - Action Pose',
+    description: 'Game-ready 3D character model with baked high-poly surface detail.',
+    embed: 'https://sketchfab.com/models/77a395e298fc4fdbbe1cab819e1c1a55/embed',
+  },
 ]
 
 const threeDAnimationProjects = [
@@ -260,13 +267,20 @@ function App() {
       key={project.title}
     >
       {project.type === 'model' ? (
-        <iframe
-          title={project.title}
-          src={project.embed}
-          allow="autoplay; fullscreen; xr-spatial-tracking"
-          allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        <>
+          <iframe
+            title={project.title}
+            src={project.embed}
+            allow="autoplay; fullscreen; xr-spatial-tracking; web-share"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+          {project.description && (
+            <div className="pixel-art-caption">
+              <p>{project.description}</p>
+            </div>
+          )}
+        </>
       ) : (
         <>
           <button
