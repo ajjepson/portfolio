@@ -122,12 +122,19 @@ const threeDArtProjects = [
   },
 ]
 
+const musicVideos = [
+  { id: 'JdsUULjtP6g', title: 'Music video 1' },
+  { id: 'J9bVeLG4UFw', title: 'Music video 2' },
+  { id: 'o9ju2wky5o8', title: 'Music video 3' },
+]
+
 const categories = [
   { title: '3D Animation', slug: 'animation', style: 'animation-button' },
   { title: '3D Art', slug: 'art', style: 'art-button' },
   { title: 'Character Art', slug: 'character-art', style: 'character-button' },
   { title: 'Pixel Art', slug: 'pixel-art', style: 'pixel-button' },
   { title: 'Game Design', slug: 'game-design', style: 'game-button' },
+  { title: 'Music', slug: 'music', style: 'music-button' },
 ]
 
 function getInitialTheme() {
@@ -310,15 +317,28 @@ function App() {
   } else if (category) {
     const isPixelArt = category.slug === 'pixel-art'
     const isThreeDArt = category.slug === 'art'
+    const isMusic = category.slug === 'music'
     page = (
       <main
-        className={`collection${isPixelArt ? ' pixel-art-collection' : ''}${isThreeDArt ? ' three-d-art-collection' : ''}`}
+        className={`collection${isPixelArt ? ' pixel-art-collection' : ''}${isThreeDArt ? ' three-d-art-collection' : ''}${isMusic ? ' music-collection' : ''}`}
       >
         <h1>{category.title}</h1>
         <div
-          className={`project-grid${isPixelArt ? ' pixel-art-grid' : ''}${isThreeDArt ? ' three-d-art-grid' : ''}`}
+          className={`project-grid${isPixelArt ? ' pixel-art-grid' : ''}${isThreeDArt ? ' three-d-art-grid' : ''}${isMusic ? ' music-grid' : ''}`}
         >
-          {isPixelArt
+          {isMusic
+            ? musicVideos.map((video) => (
+                <article className="music-video-card" key={video.id}>
+                  <iframe
+                    title={video.title}
+                    src={`https://www.youtube.com/embed/${video.id}`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                </article>
+              ))
+            : isPixelArt
             ? (
                 <>
                   {pixelArtProjects

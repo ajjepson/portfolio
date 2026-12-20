@@ -110,6 +110,11 @@
   color: #171717;
 }
 
+.music-button {
+  background: #f4d0e5;
+  color: #171717;
+}
+
 :root[data-theme='dark'] .animation-button {
   background: #283510;
   color: #d8ff45;
@@ -133,6 +138,11 @@
 :root[data-theme='dark'] .game-button {
   background: #25304d;
   color: #dce5ff;
+}
+
+:root[data-theme='dark'] .music-button {
+  background: #442638;
+  color: #f4d0e5;
 }
 
 .arrow {
@@ -187,6 +197,18 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px 18px;
+}
+
+.music-video-card {
+  min-width: 0;
+}
+
+.music-video-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #151515;
 }
 
 .pixel-art-grid {

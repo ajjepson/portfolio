@@ -16,6 +16,7 @@ export default defineConfig({
         characterArt: resolve(fileURLToPath(new URL('.', import.meta.url)), 'character-art/index.html'),
         pixelArt: resolve(fileURLToPath(new URL('.', import.meta.url)), 'pixel-art/index.html'),
         gameDesign: resolve(fileURLToPath(new URL('.', import.meta.url)), 'game-design/index.html'),
+        music: resolve(fileURLToPath(new URL('.', import.meta.url)), 'music/index.html'),
       },
     },
   },
