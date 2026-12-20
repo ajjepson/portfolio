@@ -122,6 +122,29 @@ const threeDArtProjects = [
   },
 ]
 
+const threeDAnimationProjects = [
+  {
+    type: 'video',
+    title: '3D Animation Reel',
+    videoId: 'ZGAw5rwktH4',
+    fullWidth: true,
+  },
+  {
+    type: 'model',
+    title: 'AZRI Looping Animations',
+    embed:
+      'https://sketchfab.com/models/4d2b2894a2e7413cbd9bce00351cd902/embed?camera=0&ui_theme=dark',
+    description: 'Seamlessly looping idle, walk, and run cycles.',
+  },
+  {
+    type: 'model',
+    title: 'Chest animations',
+    embed:
+      'https://sketchfab.com/models/e9df115c3ff448bf98a56b5a3e957a7f/embed?camera=0&ui_hint=0&ui_theme=dark',
+    description: 'Simple chest animations that evoke a playful personality.',
+  },
+]
+
 const musicVideos = [
   { id: 'JdsUULjtP6g', title: 'Music video 1' },
   { id: 'J9bVeLG4UFw', title: 'Music video 2' },
@@ -307,6 +330,37 @@ function App() {
     return items
   }
 
+  const renderThreeDAnimationProjects = () =>
+    threeDAnimationProjects.map((project) => (
+      <article
+        className={`animation-portfolio-card${project.fullWidth ? ' animation-portfolio-card--full-width' : ''}`}
+        key={project.title}
+      >
+        <iframe
+          title={project.title}
+          src={
+            project.type === 'video'
+              ? `https://www.youtube.com/embed/${project.videoId}`
+              : project.embed
+          }
+          allow={
+            project.type === 'video'
+              ? 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+              : 'autoplay; fullscreen; xr-spatial-tracking'
+          }
+          allowFullScreen
+          referrerPolicy={
+            project.type === 'video' ? 'strict-origin-when-cross-origin' : undefined
+          }
+        />
+        {project.description && (
+          <div className="pixel-art-caption">
+            <p>{project.description}</p>
+          </div>
+        )}
+      </article>
+    ))
+
   let page
   if (isContact) {
     page = (
@@ -319,15 +373,18 @@ function App() {
     const isPixelArt = category.slug === 'pixel-art'
     const isThreeDArt = category.slug === 'art'
     const isMusic = category.slug === 'music'
+    const isThreeDAnimation = category.slug === 'animation'
     page = (
       <main
-        className={`collection${isPixelArt ? ' pixel-art-collection' : ''}${isThreeDArt ? ' three-d-art-collection' : ''}${isMusic ? ' music-collection' : ''}`}
+        className={`collection${isPixelArt ? ' pixel-art-collection' : ''}${isThreeDArt ? ' three-d-art-collection' : ''}${isMusic ? ' music-collection' : ''}${isThreeDAnimation ? ' animation-collection' : ''}`}
       >
         <h1>{category.title}</h1>
         <div
-          className={`project-grid${isPixelArt ? ' pixel-art-grid' : ''}${isThreeDArt ? ' three-d-art-grid' : ''}${isMusic ? ' music-grid' : ''}`}
+          className={`project-grid${isPixelArt ? ' pixel-art-grid' : ''}${isThreeDArt ? ' three-d-art-grid' : ''}${isMusic ? ' music-grid' : ''}${isThreeDAnimation ? ' animation-portfolio-grid' : ''}`}
         >
-          {isMusic
+          {isThreeDAnimation
+            ? renderThreeDAnimationProjects()
+            : isMusic
             ? musicVideos.map((video) => (
                 <article className="music-video-card" key={video.id}>
                   <iframe

@@ -211,6 +211,27 @@
   background: #151515;
 }
 
+.animation-portfolio-grid {
+  align-items: start;
+  gap: 40px 24px;
+}
+
+.animation-portfolio-card {
+  min-width: 0;
+}
+
+.animation-portfolio-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #151515;
+}
+
+.animation-portfolio-card--full-width {
+  grid-column: 1 / -1;
+}
+
 .pixel-art-grid {
   align-items: start;
   gap: 40px 24px;
