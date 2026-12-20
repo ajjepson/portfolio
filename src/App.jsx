@@ -225,11 +225,10 @@ function App() {
     <button
       className="theme-toggle"
       type="button"
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      aria-label={`Switch to ${theme === 'dark' ? 'Light Mode' : 'Dark Mode'}`}
       onClick={toggleTheme}
     >
-      <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+      {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
     </button>
   )
 
