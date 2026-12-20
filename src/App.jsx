@@ -338,8 +338,8 @@ function App() {
       >
         <iframe
           title={project.title}
-          width={project.type === 'model' ? 900 : undefined}
-          height={project.type === 'model' ? 1200 : undefined}
+          width={project.type === 'model' ? 800 : undefined}
+          height={project.type === 'model' ? 800 : undefined}
           src={
             project.type === 'video'
               ? `https://www.youtube.com/embed/${project.videoId}`
