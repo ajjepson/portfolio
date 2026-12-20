@@ -228,6 +228,10 @@
   background: #151515;
 }
 
+.animation-portfolio-card--portrait iframe {
+  aspect-ratio: 2 / 3;
+}
+
 .animation-portfolio-card--full-width {
   grid-column: 1 / -1;
 }

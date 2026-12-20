@@ -133,14 +133,14 @@ const threeDAnimationProjects = [
     type: 'model',
     title: 'AZRI Looping Animations',
     embed:
-      'https://sketchfab.com/models/4d2b2894a2e7413cbd9bce00351cd902/embed?camera=0&ui_theme=dark',
+      'https://sketchfab.com/models/4d2b2894a2e7413cbd9bce00351cd902/embed?ui_theme=dark',
     description: 'Seamlessly looping idle, walk, and run cycles.',
   },
   {
     type: 'model',
     title: 'Chest animations',
     embed:
-      'https://sketchfab.com/models/e9df115c3ff448bf98a56b5a3e957a7f/embed?camera=0&ui_hint=0&ui_theme=dark',
+      'https://sketchfab.com/models/e9df115c3ff448bf98a56b5a3e957a7f/embed?ui_theme=dark',
     description: 'Simple chest animations that evoke a playful personality.',
   },
 ]
@@ -333,11 +333,13 @@ function App() {
   const renderThreeDAnimationProjects = () =>
     threeDAnimationProjects.map((project) => (
       <article
-        className={`animation-portfolio-card${project.fullWidth ? ' animation-portfolio-card--full-width' : ''}`}
+        className={`animation-portfolio-card${project.fullWidth ? ' animation-portfolio-card--full-width' : ''}${project.type === 'model' ? ' animation-portfolio-card--portrait' : ''}`}
         key={project.title}
       >
         <iframe
           title={project.title}
+          width={project.type === 'model' ? 800 : undefined}
+          height={project.type === 'model' ? 1200 : undefined}
           src={
             project.type === 'video'
               ? `https://www.youtube.com/embed/${project.videoId}`
