@@ -126,6 +126,7 @@ const musicVideos = [
   { id: 'JdsUULjtP6g', title: 'Music video 1' },
   { id: 'J9bVeLG4UFw', title: 'Music video 2' },
   { id: 'o9ju2wky5o8', title: 'Music video 3' },
+  { id: '2dSDuv0FcMI', title: 'Music video 4' },
 ]
 
 const categories = [
