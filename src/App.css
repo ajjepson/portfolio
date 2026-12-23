@@ -349,6 +349,20 @@
   gap: 40px 24px;
 }
 
+.character-art-gif-row .media-image-button {
+  position: relative;
+  aspect-ratio: 800 / 909;
+  overflow: hidden;
+}
+
+.character-art-gif-row img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .character-art-card img {
   display: block;
   width: 100%;
@@ -590,6 +604,15 @@
 
   .character-art-gif-row {
     grid-template-columns: 1fr;
+  }
+
+  .character-art-gif-row .media-image-button {
+    aspect-ratio: auto;
+  }
+
+  .character-art-gif-row img {
+    position: static;
+    height: auto;
   }
 
   .character-art-concept-stack {
