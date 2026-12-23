@@ -355,7 +355,7 @@
   overflow: hidden;
 }
 
-.character-art-gif-row img {
+.character-art-gif-row .character-art-card img {
   position: absolute;
   inset: 0;
   width: 100%;
