@@ -288,6 +288,38 @@ function App() {
     </article>
   )
 
+  const renderPixelArtMedia = (project) => {
+    const src = `${import.meta.env.BASE_URL}pixel-art/${project.image}`
+
+    return (
+      <button
+        className="media-image-button"
+        type="button"
+        aria-label={`View full-screen image: ${project.alt}`}
+        onClick={() => setFullscreenImage({ src, alt: project.alt })}
+      >
+        <img className="pixel-art-image" src={src} alt={project.alt} />
+      </button>
+    )
+  }
+
+  const renderPixelArtStack = (projects) => (
+    <div className="pixel-art-animation-stack">
+      <div className="pixel-art-stack-image">
+        {renderPixelArtMedia(projects[0])}
+      </div>
+      <div className="pixel-art-stack-caption">
+        <p>{projects[0].description}</p>
+      </div>
+      <div className="pixel-art-stack-image">
+        {renderPixelArtMedia(projects[1])}
+      </div>
+      <div className="pixel-art-stack-caption pixel-art-stack-caption--bottom">
+        <p>{projects[1].description}</p>
+      </div>
+    </div>
+  )
+
   const renderThreeDArtCard = (project) => (
     <article
       className={`three-d-art-card${project.type === 'model' || project.fullWidth ? ' sketchfab-card' : ''}`}
@@ -522,11 +554,9 @@ function App() {
                     {pixelArtProjects
                       .filter((project) => project.layout === 'feature')
                       .map(renderPixelArtCard)}
-                    <div className="pixel-art-animation-stack">
-                      {pixelArtProjects
-                        .filter((project) => project.layout === 'stack')
-                        .map(renderPixelArtCard)}
-                    </div>
+                    {renderPixelArtStack(
+                      pixelArtProjects.filter((project) => project.layout === 'stack'),
+                    )}
                   </div>
                   {pixelArtProjects
                     .filter((project) => project.layout === 'full-width')
