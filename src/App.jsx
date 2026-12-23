@@ -162,7 +162,7 @@ const characterArtProjects = {
   },
   fullRender: {
     title: 'Kelsey full-body character concept',
-    description: 'Full-body character concept art render.',
+    description: 'Full concept render.',
     image: 'character-art/kelsey-full-body-render.png',
     alt: 'Full-body color concept art of Kelsey in an action pose.',
   },
