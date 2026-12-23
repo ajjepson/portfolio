@@ -183,12 +183,14 @@ const characterArtProjects = {
     description: 'High poly anatomy for Kelsey, sculpted in Zbrush.',
     image: 'character-art/kelsey-anatomy-sculpt.gif',
     alt: 'High-poly anatomy sculpt of Kelsey.',
+    aspectRatio: 800 / 909,
   },
   templeWarrior: {
     title: 'Sun Temple Warrior',
     description: 'Low poly Sun Temple Warrior, modeled in Maya.',
     image: 'character-art/sun-temple-warrior-turnaround.gif',
     alt: 'Turnaround of the low-poly Sun Temple Warrior.',
+    aspectRatio: 566 / 1226,
   },
 }
 
@@ -482,7 +484,13 @@ function App() {
           </div>
         </div>
       </div>
-      <div className="character-art-gif-row">
+      <div
+        className="character-art-gif-row"
+        style={{
+          '--first-item-ratio': `${characterArtProjects.anatomySculpt.aspectRatio}fr`,
+          '--second-item-ratio': `${characterArtProjects.templeWarrior.aspectRatio}fr`,
+        }}
+      >
         {renderCharacterArtImage(characterArtProjects.anatomySculpt)}
         {renderCharacterArtImage(characterArtProjects.templeWarrior)}
       </div>
