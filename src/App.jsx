@@ -394,6 +394,21 @@ function App() {
     )
   }
 
+  const renderCharacterArtMedia = (project) => {
+    const src = `${import.meta.env.BASE_URL}${project.image}`
+
+    return (
+      <button
+        className="media-image-button"
+        type="button"
+        aria-label={`View full-screen image: ${project.alt}`}
+        onClick={() => setFullscreenImage({ src, alt: project.alt })}
+      >
+        <img src={src} alt={project.alt} />
+      </button>
+    )
+  }
+
   const renderCharacterArtProjects = () => (
     <>
       {renderCharacterArtImage(characterArtProjects.spread)}
@@ -409,8 +424,18 @@ function App() {
       <div className="character-art-concept-row">
         {renderCharacterArtImage(characterArtProjects.fullRender)}
         <div className="character-art-concept-stack">
-          {renderCharacterArtImage(characterArtProjects.silhouettes)}
-          {renderCharacterArtImage(characterArtProjects.frontAndSide)}
+          <div className="character-art-concept-image character-art-concept-image--silhouettes">
+            {renderCharacterArtMedia(characterArtProjects.silhouettes)}
+          </div>
+          <div className="character-art-concept-caption">
+            <p>{characterArtProjects.silhouettes.description}</p>
+          </div>
+          <div className="character-art-concept-image character-art-concept-image--views">
+            {renderCharacterArtMedia(characterArtProjects.frontAndSide)}
+          </div>
+          <div className="character-art-concept-caption character-art-concept-caption--views">
+            <p>{characterArtProjects.frontAndSide.description}</p>
+          </div>
         </div>
       </div>
     </>

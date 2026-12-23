@@ -321,8 +321,50 @@
 }
 
 .character-art-concept-stack {
+  position: relative;
   display: grid;
-  gap: 28px;
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  aspect-ratio: 2371 / 3200;
+}
+
+.character-art-concept-image {
+  min-height: 0;
+}
+
+.character-art-concept-image--silhouettes {
+  background: #b1afaf;
+}
+
+.character-art-concept-image--views {
+  background: #fff;
+}
+
+.character-art-concept-image .media-image-button {
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.character-art-concept-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.character-art-concept-caption {
+  padding: 14px 0;
+}
+
+.character-art-concept-caption p {
+  margin: 0;
+  font-size: clamp(14px, 1.25vw, 18px);
+  line-height: 1.5;
+}
+
+.character-art-concept-caption--views {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
 }
 
 .pixel-art-card {
@@ -480,5 +522,23 @@
 
   .character-art-concept-row {
     grid-template-columns: 1fr;
+  }
+
+  .character-art-concept-stack {
+    aspect-ratio: auto;
+    grid-template-rows: auto;
+    gap: 0;
+  }
+
+  .character-art-concept-image .media-image-button {
+    height: auto;
+  }
+
+  .character-art-concept-image img {
+    height: auto;
+  }
+
+  .character-art-concept-caption--views {
+    position: static;
   }
 }
