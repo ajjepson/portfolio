@@ -178,6 +178,18 @@ const characterArtProjects = {
     image: 'character-art/kelsey-front-and-side.png',
     alt: 'Front and side profile character drawings of Kelsey.',
   },
+  anatomySculpt: {
+    title: 'Kelsey high-poly anatomy sculpt',
+    description: 'High poly anatomy for Kelsey, sculpted in Zbrush.',
+    image: 'character-art/kelsey-anatomy-sculpt.gif',
+    alt: 'High-poly anatomy sculpt of Kelsey.',
+  },
+  templeWarrior: {
+    title: 'Sun Temple Warrior',
+    description: 'Low poly Sun Temple Warrior, modeled in Maya.',
+    image: 'character-art/sun-temple-warrior-turnaround.gif',
+    alt: 'Turnaround of the low-poly Sun Temple Warrior.',
+  },
 }
 
 const musicVideos = [
@@ -469,6 +481,10 @@ function App() {
             <p>{characterArtProjects.frontAndSide.description}</p>
           </div>
         </div>
+      </div>
+      <div className="character-art-gif-row">
+        {renderCharacterArtImage(characterArtProjects.anatomySculpt)}
+        {renderCharacterArtImage(characterArtProjects.templeWarrior)}
       </div>
     </>
   )
